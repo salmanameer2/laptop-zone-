@@ -1,0 +1,283 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Laptop Zone design tokens (Tailwind CSS v4 — CSS-first config)
+   Colours, fonts and shadows are derived from the design reference.
+------------------------------------------------------------------- */
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, Arial, sans-serif;
+  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-script: "Caveat", "Segoe Script", "Bradley Hand", cursive;
+
+  /* Text and neutrals */
+  --color-ink: #0f172a;
+  --color-ink-900: #111827;
+  --color-ink-800: #1e293b;
+  --color-ink-700: #334155;
+  --color-ink-600: #475569;
+  --color-ink-500: #64748b;
+  --color-ink-400: #94a3b8;
+
+  /* Brand */
+  --color-navy: #111c2e;
+  --color-dark: #0d1522;
+  --color-brand: #1d5bf0;
+  --color-brand-dark: #1648c7;
+  --color-brand-light: #eaf0ff;
+  --color-violet: #692fff;
+  --color-violet-dark: #5522e0;
+
+  /* Surfaces */
+  --color-hero: #eef2fe;
+  --color-hero-2: #e2ebfd;
+  --color-surface: #f6f8fb;
+  --color-surface-2: #f8fafc;
+  --color-line: #e8ecf3;
+
+  /* Accents */
+  --color-gold: #f5b301;
+  --color-promo: #0e0e17;
+  --color-newsletter: #2a2340;
+  --color-newsletter-dark: #191627;
+  --color-whatsapp: #25d366;
+  --color-whatsapp-dark: #1da851;
+  --color-success: #16a34a;
+  --color-warning: #f59e0b;
+  --color-danger: #ef4444;
+
+  /* Shadows */
+  --shadow-card: 0 10px 30px -12px rgb(15 23 42 / 0.18);
+  --shadow-soft: 0 4px 20px -8px rgb(15 23 42 / 0.12);
+  --shadow-hero: 0 30px 60px -30px rgb(15 23 42 / 0.35);
+}
+
+/* ------------------------------------------------------------------
+   Base
+------------------------------------------------------------------- */
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: #ffffff;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--color-brand);
+  color: #ffffff;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ------------------------------------------------------------------
+   Reusable classes — placed in the components layer so Tailwind
+   utilities can override them on the same element.
+------------------------------------------------------------------- */
+@layer components {
+.container-x {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+@media (min-width: 640px) {
+  .container-x {
+    padding-inline: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container-x {
+    padding-inline: 2rem;
+  }
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.5rem;
+  width: 2.5rem;
+  border-radius: 9999px;
+  color: var(--color-ink-700);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.icon-btn:hover {
+  background-color: var(--color-surface);
+  color: var(--color-brand);
+}
+
+.icon-btn:focus-visible {
+  outline: 2px solid rgb(29 91 240 / 0.45);
+  outline-offset: 2px;
+}
+
+.field {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid var(--color-line);
+  background-color: #ffffff;
+  padding: 0.625rem 0.875rem;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--color-ink);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.field::placeholder {
+  color: var(--color-ink-400);
+}
+
+.field:focus {
+  outline: none;
+  border-color: var(--color-brand);
+  box-shadow: 0 0 0 4px rgb(29 91 240 / 0.1);
+}
+
+.field-label {
+  display: block;
+  margin-bottom: 0.375rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-ink-700);
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+}
+
+/* ------------------------------------------------------------------
+   Animations (subtle, reference-inspired)
+------------------------------------------------------------------- */
+@keyframes lz-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes lz-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes lz-slide-in-right {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes lz-slide-in-left {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes lz-float-soft {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes lz-ping-slow {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  75%,
+  100% {
+    transform: scale(1.85);
+    opacity: 0;
+  }
+}
+
+.animate-fade-up {
+  animation: lz-fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fade-in {
+  animation: lz-fade-in 0.35s ease-out both;
+}
+
+.animate-slide-in-right {
+  animation: lz-slide-in-right 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-slide-in-left {
+  animation: lz-slide-in-left 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-float-soft {
+  animation: lz-float-soft 6s ease-in-out infinite;
+}
+
+.animate-ping-slow {
+  animation: lz-ping-slow 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.delay-100 {
+  animation-delay: 100ms;
+}
+
+.delay-200 {
+  animation-delay: 200ms;
+}
+
+.delay-300 {
+  animation-delay: 300ms;
+}
+
+.delay-500 {
+  animation-delay: 500ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "name": "server",
+  "version": "1.0.0",
+  "description": "Laptop Zone Express API server",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "admin:create": "node scripts/createAdmin.js",
+    "images:retry-cleanup": "node scripts/retryImageCleanup.js",
+    "test": "node --test tests/phase3.test.js tests/phase4-models.test.js tests/phase4-products.test.js tests/phase4-categories.test.js tests/phase4-inventory.test.js tests/phase4-inquiries.test.js tests/phase4-security.test.js tests/phase6-uploads.test.js tests/phase7.test.js",
+    "test:integration": "node --test tests/phase4-integration.test.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cloudinary": "^2.12.0",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.13.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}
